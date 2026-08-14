@@ -1,0 +1,227 @@
+/* ─── ScriptStep Card ────────────────────────────────────────────────────── */
+
+.stepCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  cursor: default;
+  animation: fadeInUp 0.25s ease both;
+}
+
+.stepCard:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.dragging {
+  opacity: 0.35;
+  transform: scale(0.98);
+}
+
+.dragOver {
+  border-color: var(--color-accent);
+  border-style: dashed;
+  background: var(--color-accent-tint);
+}
+
+.conflict {
+  border-left: 3px solid var(--color-text);
+}
+
+/* ── Order col ── */
+.orderCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.dragHandle {
+  font-size: 1.1rem;
+  color: var(--color-text-dim);
+  cursor: grab;
+  line-height: 1;
+}
+
+.dragHandle:active { cursor: grabbing; }
+
+.orderNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Body col ── */
+.bodyCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stepTitle {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actionTarget {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.duration {
+  flex-shrink: 0;
+}
+
+.talkingPoint {
+  font-size: 0.87rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sourceIcon { font-size: 0.8rem; }
+
+.sourceLink {
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 400px;
+}
+
+/* ── Expanded section ── */
+.expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.questionsBlock,
+.excerptBlock {
+  background: var(--color-surface-2);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-soft);
+}
+
+.blockLabel {
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.questionsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.questionsList li {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  padding-left: 14px;
+  position: relative;
+}
+
+.questionsList li::before {
+  content: "?";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.excerpt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+  border-left: 3px solid var(--color-accent);
+  padding-left: 10px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.expandBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 2px 0;
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.expandBtn:hover { color: var(--color-accent-dim); }
+
+/* ── Actions col ── */
+.actionsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
